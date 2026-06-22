@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Book Store with Web Reader</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#2c3e50;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.search-section{
+    text-align:center;
+    margin:20px;
+}
+
+.search-section input{
+    width:300px;
+    padding:10px;
+}
+
+.search-section button{
+    padding:10px 15px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.book-card{
+    width:280px;
+    background:white;
+    margin:15px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+}
+
+.book-card h3{
+    color:#2c3e50;
+}
+
+.book-card p{
+    margin:8px 0;
+}
+
+.btn{
+    padding:8px 12px;
+    border:none;
+    color:white;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+.read-btn{
+    background:green;
+}
+
+.cart-btn{
+    background:orange;
+}
+
+#cart{
+    text-align:center;
+    margin:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+#reader{
+    width:90%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+    margin-bottom:30px;
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 Online Book Store</h1>
+<p>Read Books Online</p>
+</header>
+
+<div class="search-section">
+<input type="text" id="searchBox" placeholder="Search Book">
+<button onclick="searchBook()">Search</button>
+</div>
+
+<div id="cart">
+🛒 Cart Items: <span id="cartCount">0</span>
+</div>
+
+<div class="container" id="bookContainer">
+</div>
+
+<div id="reader">
+<h2>📖 Web Reader</h2>
+<p>Select a book to read.</p>
+</div>
+
+<footer>
+<p>Online Book Store Project</p>
+</footer>
+
+<script>
+
+let cartCount = 0;
+
+const books = [
+
+{
+id:1,
+title:"Java Programming",
+author:"James Gosling",
+price:499,
+content:"Java is a high-level programming language used for developing applications."
+},
+
+{
+id:2,
+title:"Python Basics",
+author:"Guido van Rossum",
+price:599,
+content:"Python is an easy-to-learn language used in AI, Data Science, and Web Development."
+},
+
+{
+id:3,
+title:"Web Development",
+author:"David Miller",
+price:699,
+content:"HTML, CSS, and JavaScript are the core technologies used to build websites."
+},
+
+{
+id:4,
+title:"Data Structures",
+author:"Mark Allen",
+price:799,
+content:"Data Structures help organize and manage data efficiently."
+},
+
+{
+id:5,
+title:"Machine Learning",
+author:"Andrew Ng",
+price:999,
+content:"Machine Learning enables computers to learn patterns from data."
+}
+
+];
+
+function displayBooks(bookList){
+
+let output="";
+
+bookList.forEach(book=>{
+
+output += `
+<div class="book-card">
+
+<h3>${book.title}</h3>
+
+<p><b>Author:</b> ${book.author}</p>
+
+<p><b>Price:</b> ₹${book.price}</p>
+
+<button class="btn read-btn"
+onclick="readBook(${book.id})">
+Read Book
+</button>
+
+<br>
+
+<button class="btn cart-btn"
+onclick="addToCart()">
+Add To Cart
+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("bookContainer").innerHTML = output;
+}
+
+displayBooks(books);
+
+function readBook(id){
+
+let book = books.find(
+b => b.id === id
+);
+
+document.getElementById("reader").innerHTML = `
+<h2>${book.title}</h2>
+<h3>${book.author}</h3>
+<hr>
+<p>${book.content}</p>
+`;
+}
+
+function addToCart(){
+
+cartCount++;
+
+document.getElementById("cartCount")
+.innerText = cartCount;
+}
+
+function searchBook(){
+
+let keyword =
+document.getElementById("searchBox")
+.value.toLowerCase();
+
+let filteredBooks =
+books.filter(book =>
+book.title.toLowerCase()
+.includes(keyword)
+);
+
+displayBooks(filteredBooks);
+}
+
+</script>
+
+</body>
+</html>
